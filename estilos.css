@@ -1,0 +1,48 @@
+/* --- ESTILOS GENERALES --- */
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; margin: 0; background-color: #f8f9fa; color: #343a40; }
+h1, h2, h3 { color: #333; }
+h1 { color: #d92b2b; }
+main { display: none; }
+main.active { display: block; }
+.container { padding: 20px 40px; }
+
+/* --- BARRA DE NAVEGACIÓN --- */
+.navbar { background-color: #fff; padding: 10px 40px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #dee2e6; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.navbar-logo { font-size: 1.8em; font-weight: bold; color: #d92b2b; cursor: pointer; }
+.navbar-menu { display: flex; align-items: center; }
+.navbar-menu a { color: #343a40; text-decoration: none; margin-left: 25px; font-weight: bold; padding: 8px 0; border-bottom: 2px solid transparent; transition: border-color 0.3s; cursor: pointer; }
+.navbar-menu a.active { color: #d92b2b; border-bottom: 2px solid #d92b2b; }
+.navbar-menu a:hover { color: #d92b2b; }
+
+/* --- ESTILOS COMUNES --- */
+.filter-bar { background-color: #fff; padding: 15px; border: 1px solid #dee2e6; border-radius: 8px; margin-bottom: 20px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.filter-group { display: flex; flex-direction: column; }
+.filter-group label { font-weight: bold; margin-bottom: 5px; font-size: 0.9em; color: #555; }
+.filtered-user-display { font-size: 1.2em; margin-left: auto; }
+.filtered-user-display strong { color: #d92b2b; }
+input[type="text"], input[type="date"], input[type="number"], select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 1em; }
+.btn { padding: 10px 20px; border: none; border-radius: 5px; color: white; cursor: pointer; font-size: 1em; font-weight: bold; }
+.btn-primary { background-color: #d92b2b; }
+.btn-secondary { background-color: #6c757d; }
+.btn-cta { padding: 15px 25px; font-size: 1.2em; }
+table { width: 100%; border-collapse: collapse; background-color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+th, td { text-align: left; padding: 15px; border-bottom: 1px solid #dee2e6; vertical-align: middle; }
+th { background-color: #f2f2f2; font-size: 0.9em; text-transform: uppercase; letter-spacing: 0.5px; }
+tbody tr:hover { background-color: #f1f1f1; }
+.status-danger { background-color: #ffe5e5; color: #c53030; font-weight: bold; }
+td input[type="number"] { width: 80px; text-align: center; padding: 8px; }
+
+/* --- MODAL DE REGISTRO --- */
+.modal-backdrop { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); z-index: 1000; }
+.modal-content { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background-color: white; padding: 20px 30px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); width: 90%; max-width: 500px; z-index: 1001; }
+.modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #dee2e6; padding-bottom: 15px; margin-bottom: 20px; }
+.modal-header h2 { margin: 0; color: #333; }
+.close-button { font-size: 1.5rem; font-weight: bold; color: #888; cursor: pointer; border: none; background: none; }
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.form-group { display: flex; flex-direction: column; }
+.form-group-inline { display: flex; flex-direction: row; align-items: center; gap: 15px; flex-wrap: wrap; }
+.form-group-inline > strong { font-weight: bold; }
+.radio-group label { font-weight: normal; margin-left: 5px; }
+.modal-footer { border-top: 1px solid #dee2e6; padding-top: 20px; margin-top: 20px; text-align: right; }
+.modal-footer .btn { margin-left: 10px; }
+option[value="crear_nuevo"] { font-style: italic; color: #007bff; }

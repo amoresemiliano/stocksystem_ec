@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maqueta Funcional - El Criollo</title>
+    <!-- Enlazamos la hoja de estilos -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="navbar-logo" data-target="mockup-inicio">El Criollo</div>
+            <div class="navbar-menu">
+                <a data-target="mockup-inicio" class="active">Inicio</a>
+                <a data-target="mockup-inventario">Inventario</a>
+                <a data-target="mockup-produccion">Producción</a>
+                <a data-target="mockup-movimientos">Movimientos</a>
+                <a data-target="mockup-planificacion">Planificación</a>
+                <a>LogIn</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="mockup-inicio" class="active">
+        <div class="container">
+            <h1>Panel de Control</h1>
+            <p>Bienvenido. Desde aquí puedes registrar un nuevo movimiento y acceder a los diferentes reportes.</p>
+            <br>
+            <button id="open-modal-btn" class="btn btn-primary btn-cta">+ Registrar Movimiento</button>
+        </div>
+    </main>
+
+    <main id="mockup-inventario">
+        <div class="container">
+            <h1>Inventario</h1>
+            <table id="tabla-inventario">
+                <thead><tr><th>Producto</th><th>Formato</th><th>Stock Palencia</th><th>Stock Vallecas</th><th>Stock Total</th></tr></thead>
+                <tbody><!-- El contenido se generará con JavaScript --></tbody>
+            </table>
+        </div>
+    </main>
+
+    <main id="mockup-produccion">
+        <div class="container">
+            <h1>Reporte de Producción</h1>
+            <div class="filter-bar">
+                <div class="filter-group"><label>Producto:</label><select id="filtro-prod-producto"><option value="">Todos</option></select></div>
+                <div class="filter-group"><label>Formato:</label><select id="filtro-prod-formato"><option value="">Todos</option></select></div>
+                <div class="filter-group"><label>Fecha Inicio:</label><input type="date" id="filtro-prod-inicio"></div>
+                <div class="filter-group"><label>Fecha Fin:</label><input type="date" id="filtro-prod-fin"></div>
+                <button id="btn-filtrar-produccion" class="btn btn-primary">Generar Reporte</button>
+            </div>
+            <table id="tabla-produccion">
+                <thead><tr><th>Fecha</th><th>Producto</th><th>Formato</th><th>Cantidad</th><th>Usuario</th></tr></thead>
+                <tbody><!-- El contenido se generará con JavaScript --></tbody>
+            </table>
+        </div>
+    </main>
+    
+    <main id="mockup-movimientos">
+        <div class="container">
+            <h1>Movimientos por Usuario</h1>
+            <div class="filter-bar">
+                <div class="filter-group"><label>Usuario:</label><select id="filtro-mov-usuario"><option value="">Todos</option></select></div>
+                <div class="filter-group"><label>Fecha Inicio:</label><input type="date" id="filtro-mov-inicio"></div>
+                <div class="filter-group"><label>Fecha Fin:</label><input type="date" id="filtro-mov-fin"></div>
+                <button id="btn-filtrar-movimientos" class="btn btn-primary">Buscar</button>
+                <div class="filtered-user-display">Filtrando para: <strong id="selected-user-display">Todos</strong></div>
+            </div>
+            <table id="tabla-movimientos">
+                <thead><tr><th>Fecha</th><th>Usuario</th><th>Tipo</th><th>Producto</th><th>Almacén</th><th>Cantidad</th></tr></thead>
+                <tbody><!-- El contenido se generará con JavaScript --></tbody>
+            </table>
+        </div>
+    </main>
+
+    <main id="mockup-planificacion">
+         <div class="container">
+            <h1>Plan de Producción</h1>
+            <table>
+                <thead><tr><th>Producto</th><th>Stock Mínimo</th><th>Stock Máximo</th><th>Stock Actual</th><th>Estado</th><th>Necesidad de Producción</th></tr></thead>
+                <tbody id="tabla-planificacion">
+                    <!-- Contenido de ejemplo, podría hacerse dinámico también -->
+                    <tr class="status-danger"><td>Cochinita</td><td><input type="number" value="10"></td><td><input type="number" value="70"></td><td>5 Unidades</td><td>CRÍTICO</td><td><strong>Producir 65 Unidades</strong></td></tr>
+                    <tr><td>Carnitas</td><td><input type="number" value="20"></td><td><input type="number" value="50"></td><td>35 Unidades</td><td>OK</td><td>Producir 15 Unidades</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="registro-modal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Registrar Movimiento</h2>
+                <button class="close-button">&times;</button>
+            </div>
+            <form id="form-movimiento">
+                <div class="form-grid">
+                    <div class="form-group-inline"><strong>Almacén:</strong><label><input type="radio" name="almacen" value="Palencia" checked> Palencia</label><label><input type="radio" name="almacen" value="Vallecas"> Vallecas</label></div>
+                    <div class="form-group-inline"><strong>Movimiento:</strong><label><input type="radio" name="movimiento" value="Ingreso" checked> Ingreso</label><label><input type="radio" name="movimiento" value="Salida"> Salida</label></div>
+                    <div class="form-group"><label>Producto:</label><select id="modal-producto"><option value="crear_nuevo">+ Crear nuevo...</option></select></div>
+                    <div class="form-group"><label>Formato:</label><select id="modal-formato"><option value="crear_nuevo">+ Crear nuevo...</option></select></div>
+                    <div class="form-group"><label>Presentación:</label><select id="modal-presentacion"><option value="crear_nuevo">+ Crear nuevo...</option></select></div>
+                    <div class="form-group"><label>Unidades:</label><input type="number" id="modal-unidades" required placeholder="Ej: 25"></div>
+                </div>
+            </form>
+            <div class="modal-footer">
+                <button class="btn btn-secondary close-button">Cancelar</button>
+                <button id="btn-guardar" class="btn btn-primary">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enlazamos el archivo JavaScript al final del body -->
+    <script src="app.js"></script>
+</body>
+</html>
